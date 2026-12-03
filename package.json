@@ -1,0 +1,14 @@
+{
+  "name": "alternet-presence",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Who is around right now, on a network where every visitor is already a wallet.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "redis": "^4.7.1"
+  }
+}

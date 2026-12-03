@@ -5,15 +5,23 @@ every visitor arrives already identified by their wallet, and where the only run
 SILOS (small Node.js/Rust/static apps plus PostgreSQL/Redis, per-account private network).
 
 This repo is the orientation layer: what the platform is, what it will and won't do, and how
-to drive it from an agent. It is **not** an app repo yet. When we build, the app gets its own
-directory here and its own silo.
+to drive it from an agent. It is also the home of the first app, `presence`, whose source sits
+at the root because SILOS builds the repo root.
+
+## The app
+
+`presence` — a live wall of who is around right now. No login: the gate identifies the
+visitor and the app reads `X-Gate-Address`. Names and avatars come from the shared profile
+API; heartbeats and waves live in Redis. Explained in
+[`docs/20-silos/presence-app.md`](docs/20-silos/presence-app.md).
 
 ## Status
 
 | Thing | State |
 | --- | --- |
 | SILOS MCP tools | Connected, token scope `full` |
-| Account | `0x87967e…107f`, plan *Starter*, 0 apps / 0 databases |
+| Account | `0x87967e…107f`, plan *Starter* |
+| `presence` | code written, not yet deployed |
 | Delegation link | Issued, **not yet accepted** — see [`docs/30-access/access.md`](docs/30-access/access.md) |
 | Baseline | Builder README v1.21 pinned at [`docs/00-baseline/readme.v1.21.md`](docs/00-baseline/readme.v1.21.md) |
 | Browser session | None from here. Agents get tools only; page checks need a human browser. |
@@ -47,6 +55,8 @@ itself for programs that cannot hold a wallet.
 ## Repo layout
 
 ```
+server.mjs          the presence app — the repo root is what SILOS builds
+package.json        one dependency: redis
 docs/00-baseline/   pinned upstream spec, verbatim — the authority everything else cites
 docs/10-platform/   what the platform is; the trust contract and the walls
 docs/20-silos/      operating SILOS: tooling, deploy loop, open paths, app passes
