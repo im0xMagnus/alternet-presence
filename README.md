@@ -21,7 +21,7 @@ API; heartbeats and waves live in Redis. Explained in
 | --- | --- |
 | SILOS MCP tools | Connected, token scope `full` |
 | Account | `0x87967e…107f`, plan *Starter* |
-| `presence` | code written, not yet deployed |
+| `presence` | live at https://presence.silos.alternet.sh (silo `presence`, cache `presence-cache`) |
 | Delegation link | Issued, **not yet accepted** — see [`docs/30-access/access.md`](docs/30-access/access.md) |
 | Baseline | Builder README v1.21 pinned at [`docs/00-baseline/readme.v1.21.md`](docs/00-baseline/readme.v1.21.md) |
 | Browser session | None from here. Agents get tools only; page checks need a human browser. |

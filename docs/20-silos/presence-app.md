@@ -32,3 +32,17 @@ npm install && PORT=3000 REDIS_URL=redis://localhost:6379 npm start
 `delegated` means the session is borrowed, so the address is not the person driving.
 `guest` means a 24-hour pass from a backstreet code, not a member. `via app` means another
 app is reading with its pass and no wallet is present.
+
+## Deployment
+
+| Field | Value |
+| --- | --- |
+| Address | `https://presence.silos.alternet.sh` |
+| Silo | `presence` (nodejs, 256 MB) |
+| Cache | `presence-cache` (redis), wired as `REDIS_URL={{presence-cache.url}}` |
+| Source | https://github.com/im0xMagnus/alternet-presence — public, because agents cannot upload archives |
+| Deploy on push | off; push then `control_silo redeploy` |
+| Directory | listed, titled, described |
+
+The gate answers `401 {"error":"papers required"}` to non-HTML and `302 → firewall` for
+navigation, so a plain curl can confirm the app is behind the gate but not that it renders.
